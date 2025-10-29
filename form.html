@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Recipe Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#38e07b",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#122017",
+                    },
+                    fontFamily: {
+                        "display": ["Epilogue", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Epilogue', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark">
+    <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 dark:border-gray-700 px-4 sm:px-6 lg:px-10 py-3">
+<div class="flex items-center gap-4 text-zinc-900 dark:text-zinc-50">
+<span class="material-symbols-outlined text-primary text-2xl">
+                                lunch_dining
+                            </span>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">RADAN</h2>
+</div>
+ <div class="flex gap-2">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<a href="recipe.html"><span class="truncate">BACK</span></a>
+</button>
+</div>
+</header>
+<div class="relative flex min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-4 md:px-20 lg:px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-[960px] flex-1">
+<div class="flex flex-wrap justify-between gap-3 p-4">
+<div class="flex min-w-72 flex-col gap-3">
+<p class="text-[#111714] dark:text-white text-4xl font-black leading-tight tracking-[-0.033em] font-display">Add New Recipe</p>
+<p class="text-gray-500 dark:text-gray-400 text-base font-normal leading-normal font-display">Fill in the details to add a new recipe to your collection.</p>
+</div>
+</div>
+<div class="flex flex-col gap-8 p-4">
+<label class="flex flex-col flex-1">
+<p class="text-[#111714] dark:text-white text-base font-medium leading-normal pb-2 font-display">Title</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#111714] focus:outline-0 focus:ring-0 border border-[#dce5df] dark:border-gray-700 bg-background-light dark:bg-background-dark focus:border-primary h-14 placeholder:text-gray-500 dark:placeholder:text-gray-400 p-[15px] text-base font-normal leading-normal font-display" placeholder="Enter the name of your recipe" value=""/>
+<p class="text-red-500 text-sm mt-1 font-display">Title is required</p>
+</label>
+<div class="flex flex-col gap-4">
+<p class="text-[#111714] dark:text-white text-base font-medium leading-normal font-display">Ingredients</p>
+<div class="flex flex-col gap-3">
+<div class="flex items-center gap-4 bg-background-light dark:bg-background-dark px-4 min-h-14 justify-between border border-[#dce5df] dark:border-gray-700 rounded-lg">
+<div class="flex items-center gap-4 flex-1">
+<div class="text-[#111714] dark:text-white flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 shrink-0 size-10">
+<span class="material-symbols-outlined">drag_indicator</span>
+</div>
+<input class="flex-1 truncate bg-transparent outline-none text-[#111714] dark:text-white font-display" placeholder="e.g., 2 cups of flour"/>
+</div>
+<div class="shrink-0">
+<div class="text-red-500 flex size-7 items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined">remove_circle_outline</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-background-light dark:bg-background-dark px-4 min-h-14 justify-between border border-[#dce5df] dark:border-gray-700 rounded-lg">
+<div class="flex items-center gap-4 flex-1">
+<div class="text-[#111714] dark:text-white flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 shrink-0 size-10">
+<span class="material-symbols-outlined">drag_indicator</span>
+</div>
+<input class="flex-1 truncate bg-transparent outline-none text-[#111714] dark:text-white font-display" placeholder="e.g., 1/2 cup of sugar"/>
+</div>
+<div class="shrink-0">
+<div class="text-red-500 flex size-7 items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined">remove_circle_outline</span>
+</div>
+</div>
+</div>
+</div>
+<p class="text-red-500 text-sm font-display">Please add at least one ingredient</p>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-transparent text-[#111714] dark:text-white gap-2 pl-4 text-sm font-bold leading-normal tracking-[0.015em] border border-[#dce5df] dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 font-display">
+<div class="text-[#111714] dark:text-white">
+<span class="material-symbols-outlined">add</span>
+</div>
+<span class="truncate">Add Ingredient</span>
+</button>
+</div>
+<label class="flex flex-col flex-1">
+<p class="text-[#111714] dark:text-white text-base font-medium leading-normal pb-2 font-display">Preparation Steps</p>
+<textarea class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#111714] focus:outline-0 focus:ring-0 border border-[#dce5df] dark:border-gray-700 bg-background-light dark:bg-background-dark focus:border-primary min-h-48 placeholder:text-gray-500 dark:placeholder:text-gray-400 p-[15px] text-base font-normal leading-normal font-display" placeholder="Provide step-by-step instructions"></textarea>
+</label>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<label class="flex flex-col flex-1">
+<p class="text-[#111714] dark:text-white text-base font-medium leading-normal pb-2 font-display">Category</p>
+<select class="form-select flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-gray-500 dark:text-gray-400 focus:outline-0 focus:ring-0 border border-[#dce5df] dark:border-gray-700 bg-background-light dark:bg-background-dark focus:border-primary h-14 p-[15px] text-base font-normal leading-normal font-display">
+<option>Select a category</option>
+<option>Breakfast</option>
+<option>Lunch</option>
+<option>Dinner</option>
+<option>Dessert</option>
+</select>
+</label>
+<label class="flex flex-col flex-1">
+<p class="text-[#111714] dark:text-white text-base font-medium leading-normal pb-2 font-display">Image</p>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#111714] focus:outline-0 focus:ring-0 border border-[#dce5df] dark:border-gray-700 bg-background-light dark:bg-background-dark focus:border-primary h-14 placeholder:text-gray-500 dark:placeholder:text-gray-400 p-[15px] text-base font-normal leading-normal font-display" placeholder="Upload an image or paste a URL" type="file"/>
+<p class="text-red-500 text-sm mt-1 font-display">Invalid image URL</p>
+</label>
+</div>
+<div class="flex justify-end gap-4 pt-4">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-gray-200 dark:bg-gray-700 text-[#111714] dark:text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-gray-300 dark:hover:bg-gray-600 font-display">
+<span class="truncate">Cancel</span>
+</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 font-display">
+<span class="truncate">Save Recipe</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

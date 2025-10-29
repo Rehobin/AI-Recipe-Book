@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RecipeApp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f2780d",
+                        "background-light": "#F5F5F5",
+                        "background-dark": "#424242",
+                        "orange": "#FF7043",
+                        "green": "#66BB6A",
+                        "yellow": "#FFEE58",
+                        "pink": "#EC407A",
+                        "dark-gray": "#424242"
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-4 md:px-10 lg:px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-7xl flex-1">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 dark:border-gray-700 px-4 sm:px-6 lg:px-10 py-3">
+<div class="flex items-center gap-4 text-zinc-900 dark:text-zinc-50">
+<span class="material-symbols-outlined text-primary text-2xl">
+                                lunch_dining
+                            </span>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">RADAN</h2>
+</div>
+ <div class="flex gap-2">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<a href="form.html"><span class="truncate">ADD Recipe</span></a>
+</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<a href="index.html"><span class="truncate">BACK</span></a>
+</button>
+</div>
+</header>
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 md:p-6">
+<div class="flex gap-2 sm:gap-3 overflow-x-auto pb-2">
+    <button class="filter-btn flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg px-4" data-category="all">
+        <p class="text-sm font-medium leading-normal">All</p>
+    </button>
+    <button class="filter-btn flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-dark-gray/50 px-4 text-dark-gray dark:text-white" data-category="breakfast">
+        <p class="text-sm font-medium leading-normal">Breakfast</p>
+    </button>
+    <button class="filter-btn flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-dark-gray/50 px-4 text-dark-gray dark:text-white" data-category="dinner">
+        <p class="text-sm font-medium leading-normal">Dinner</p>
+    </button>
+    <button class="filter-btn flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-dark-gray/50 px-4 text-dark-gray dark:text-white" data-category="dessert">
+        <p class="text-sm font-medium leading-normal">Dessert</p>
+    </button>
+</div>
+</div>
+<main class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-4 md:p-6">
+<div class="flex flex-col gap-3 pb-3 bg-white dark:bg-dark-gray/50 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1" data-categories="dinner,italian">
+<a class="block" href="#">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="Spicy Tomato Pasta dish" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAgKyvDOX2deIPwymVzn19Y3l4zTURt4O7WrqijavBJSr4TsgdP7bmPOs6GyTc8sjrQLBnYjOZcxMzq9nqtdQXx2JRkmLZz7pL98QcU0sQPyde7wTPCP9RC1ky67vA65xS_Svdtu5nFNhlIbww5EJuKYT52UyB4Ih7JPC2TQoMHysNpIpy1JmgTiMk_V7a5-dE285AVoux947YokjXLdC_YGNI4eYsQodnuxANLEm4NCgzfjrnjPbDJ7WKw_bfdVLYWwgmyUa8Xa9n0");'></div>
+<div class="p-4">
+<p class="text-dark-gray dark:text-white text-lg font-bold leading-normal">Spicy Tomato Pasta</p>
+<span class="inline-block bg-pink text-white text-xs font-semibold mt-2 px-2.5 py-1 rounded-full">Italian</span>
+<span class="inline-block bg-orange text-white text-xs font-semibold mt-2 px-2.5 py-1 rounded-full">Dinner</span>
+</div>
+</a>
+</div>
+<div class="flex flex-col gap-3 pb-3 bg-white dark:bg-dark-gray/50 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1" data-categories="baking,breakfast">
+<a class="block" href="#">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="Freshly baked chocolate chip cookies" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBGqS_pESh72SRXbmiiVvgvFU_fdmtmPSMDAx200ePnUQUjfym_giVPtIIqNlIQWy4qFJTwWYCHaaJqSDCYnXOY4elpNejoUrYGI40Js_kaTg2Ksdj92htsTxDu_1CiFpijIubeVj1lQRcTgeMhsnHsgNAdRotudLVMaapPLZha260gtHY2dVhYGbsSa9uWSb2iA4-kzXO0YHLU3PevsOpsYF95EeqaXQdyZIFEA9-vaY19T-yIzjX4qUjPGdkDHFP5oOgMhrmA9Fot");'></div>
+<div class="p-4">
+<p class="text-dark-gray dark:text-white text-lg font-bold leading-normal">Chocolate Chip Cookies</p>
+<span class="inline-block bg-yellow text-dark-gray text-xs font-semibold mt-2 px-2.5 py-1 rounded-full">Baking</span>
+<span class="inline-block bg-green text-white text-xs font-semibold mt-2 px-2.5 py-1 rounded-full">Breakfast</span>
+</div>
+</a>
+</div>
+<div class="flex flex-col gap-3 pb-3 bg-white dark:bg-dark-gray/50 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1" data-categories="breakfast">
+<a class="block" href="#">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="Avocado toast with egg" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBzub7wYrzqeRZdrXRvnkNRI9_4hOvemN2EaFlFF6iN_zArme7fFm7Dhq2itVnavDkeKufEt2JjoKu7fy3D4KBejxCO9moWID4u0dzeqhg0fbEF7PGOQgiv8GGVOMBy-zAXDI7XAbu1wxMzZI28gWxJfx7yzV4jECqi_fkwqt-_K-hFw29dL5CCgRj2OziUBYQMU5-1yUGI_jt-6h0K0ihjDeFvfFP0hhxf93TxTO2_r3wuGx7Ro94sn6Gb5E3iJZPNYe1OaFwzHUzR");'></div>
+<div class="p-4">
+<p class="text-dark-gray dark:text-white text-lg font-bold leading-normal">Avocado Toast</p>
+<span class="inline-block bg-green text-white text-xs font-semibold mt-2 px-2.5 py-1 rounded-full">Breakfast</span>
+</div>
+</a>
+</div>
+<div class="flex flex-col gap-3 pb-3 bg-white dark:bg-dark-gray/50 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1" data-categories="dinner">
+<a class="block" href="#">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="Chicken Dum Biryani" style='background-image: url("https://tawasigdi.in/wp-content/uploads/2025/06/thumb__1200_0_0_0_auto.jpg");'></div>
+<div class="p-4">
+<p class="text-dark-gray dark:text-white text-lg font-bold leading-normal">Chicken Dum Biryani</p>
+<span class="inline-block bg-orange text-white text-xs font-semibold mt-2 px-2.5 py-1 rounded-full">Dinner</span>
+</div>
+</a>
+</div>
+<div class="flex flex-col gap-3 pb-3 bg-white dark:bg-dark-gray/50 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1" data-categories="baking,breakfast">
+<a class="block" href="#">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="Freshly baked blueberry muffins" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCQaikFnrw-lkkg_Q3e0sQoFTNf0mopp1lhr1rHJAO5eULS1NzQARt0FnzOJyq-YY8_chGF6D92FTjJss3TxQ-iCdgk1xhnVvXLksLkyun2Djn21a2aZ5GR4O0vl2-AIjkRIzF7xJYBDMAzQ7og5Yb5_AnxPD_RpgfgaFWGHc8y9Of_CkiwST7h25EvSG2nGwmH59EgTbAkyurfi0XBwjeMHAf2Qt7Y6GGI73q3r9th2bjm7ACZOXc-uml8dp59Vv05EPvqgDcpZhFl");'></div>
+<div class="p-4">
+<p class="text-dark-gray dark:text-white text-lg font-bold leading-normal">Blueberry Muffins</p>
+<span class="inline-block bg-yellow text-dark-gray text-xs font-semibold mt-2 px-2.5 py-1 rounded-full">Baking</span>
+<span class="inline-block bg-green text-white text-xs font-semibold mt-2 px-2.5 py-1 rounded-full">Breakfast</span>
+</div>
+</a>
+</div>
+<div class="flex flex-col gap-3 pb-3 bg-white dark:bg-dark-gray/50 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1" data-categories="dinner">
+<a class="block" href="#">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="Beef stir-fry in a pan" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC3CwVHXdZNAw17amy7lzA3RXpnUiQG6GncVER23tJ7YI4BT6P2dt7Go5HRaQFyNGE3c-SmOlEaZIBc4hwQutgcD949Q6GTgxdfuDMrmmdeBJ3C_Sgzmm5U0MaHaVo9BPOwUuUA9oaR2yGqdluZbb3hbOF2UAp9wv1NnLynZWYNj08zIlFTTz3zi0E1x_VifaSpWkDtzaCtlaqySoBf2EeiRnHseoA2J7qrXsuSzBV7CmhUPVoeZ8AVc-ibJAMn30tcDwIiqJdkNYj-");'></div>
+<div class="p-4">
+<p class="text-dark-gray dark:text-white text-lg font-bold leading-normal">Beef Stir-Fry</p>
+<span class="inline-block bg-orange text-white text-xs font-semibold mt-2 px-2.5 py-1 rounded-full">Dinner</span>
+</div>
+</a>
+</div>
+<div class="flex flex-col gap-3 pb-3 bg-white dark:bg-dark-gray/50 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1" data-categories="breakfast">
+<a class="block" href="#">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="Pancakes with berries" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDUfQuPcmyN9q7UXVoyNake_3vkQxQuSTB4jSdm2nUieu69w_Dw2b6elPMM1_h9ssYwNR_1o8rlDMYoWitrC9SH8mhThcBCP61W3VXasiqp1WvYUFg2Q9yUc55GstoW4gl1dlZdxTN_izyhzi9m4nRmKXUsYkE6EazAuIQMefDrvjKsyHCJtxuA3jBtY4shiPAs35JrS-W8Rac9eSeU-XCKJP5CKce-S8kZMUk7tUk5oR-EQgHv7gva8EtzsoMZtaUXsgKEgHB2QyrG");'></div>
+<div class="p-4">
+<p class="text-dark-gray dark:text-white text-lg font-bold leading-normal">Pancakes</p>
+<span class="inline-block bg-green text-white text-xs font-semibold mt-2 px-2.5 py-1 rounded-full">Breakfast</span>
+</div>
+</a>
+</div>
+<div class="flex flex-col gap-3 pb-3 bg-white dark:bg-dark-gray/50 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1" data-categories="dessert">
+<a class="block" href="#">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="A slice of cheesecake" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB2ZbDYb3A8_uJwXbw0zVsi1uHxyAN2FgA7iSiNxJUZEwvzhWdTTIfeIzXHltUpHra8c5U3pZrBgTu6bG_TWY2Dz8ebeh__HvjLkwKH4oKHNjG6_g4bu2U03t6gfw3EqJgxTZRShb62i1d-RrnycgZX8dlqf3kMfiWSFcYqSVyMnMZVz4uafCpXCpgU1b6sUadHEODgaEjTaC12y5UbX78HNJeRLudSZ3lH7Vnw_GIFVnDtOs3yibyWcjxfmMdU6bhVZGtnNe2sC1rN");'></div>
+<div class="p-4">
+<p class="text-dark-gray dark:text-white text-lg font-bold leading-normal">Cheesecake Slice</p>
+<span class="inline-block bg-pink text-white text-xs font-semibold mt-2 px-2.5 py-1 rounded-full">Dessert</span>
+</div>
+</a>
+</div>
+</main>
+<footer class="flex items-center justify-center p-4">
+<a class="flex size-10 items-center justify-center text-dark-gray dark:text-white" href="recipe.html">
+<span class="material-symbols-outlined">chevron_left</span>
+</a>
+<a class="text-sm font-bold leading-normal tracking-[0.015em] flex size-10 items-center justify-center text-white rounded-full bg-primary" href="recipe.html">1</a>
+<a class="text-sm font-normal leading-normal flex size-10 items-center justify-center text-dark-gray dark:text-white rounded-full" href="recipe2.html">2</a>
+<a class="flex size-10 items-center justify-center text-dark-gray dark:text-white" href="recipe2.html">
+<span class="material-symbols-outlined">chevron_right</span>
+</a>
+</footer>
+</div>
+</div>
+</div>
+</div>
+
+<div id="recipe-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+    <div class="bg-white dark:bg-dark-gray/95 w-[95%] max-w-4xl h-[90vh] rounded-2xl overflow-hidden opacity-0 translate-y-4 transition-all duration-300">
+        <div class="h-full flex flex-col">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
+                <h2 id="modal-title" class="text-2xl font-bold text-dark-gray dark:text-white"></h2>
+                <button id="close-modal" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-white">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            
+            <!-- Modal Content -->
+            <div class="flex-1 overflow-y-auto p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="aspect-video rounded-xl overflow-hidden">
+                        <img id="modal-image" class="w-full h-full object-cover" src="" alt="">
+                    </div>
+                    <div class="flex flex-col gap-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-dark-gray dark:text-white mb-2">Ingredients</h3>
+                            <ul id="ingredients-list" class="list-disc pl-5 text-gray-600 dark:text-gray-300">
+                                <!-- Ingredients will be inserted here -->
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-dark-gray dark:text-white mb-2">Instructions</h3>
+                            <ol id="instructions-list" class="list-decimal pl-5 text-gray-600 dark:text-gray-300">
+                                <!-- Instructions will be inserted here -->
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    // category filter behaviour
+    (function(){
+        const buttons = document.querySelectorAll('.filter-btn');
+        const cards = Array.from(document.querySelectorAll('main [data-categories]'));
+
+        // Helper to set active button visual state
+        function setActiveButton(activeBtn){
+            buttons.forEach(btn=>{
+                if (btn === activeBtn){
+                    btn.classList.remove('bg-white','text-dark-gray','dark:bg-dark-gray/50','dark:text-white');
+                    btn.classList.add('bg-orange','text-white');
+                } else {
+                    btn.classList.remove('bg-orange','text-white');
+                    btn.classList.add('bg-white','text-dark-gray','dark:bg-dark-gray/50','dark:text-white');
+                }
+            });
+        }
+
+        function filterCategory(cat){
+            const target = String(cat).toLowerCase();
+            cards.forEach(card=>{
+                const list = String(card.dataset.categories||'').toLowerCase().split(',').map(s=>s.trim()).filter(Boolean);
+                if (target === 'all' || list.includes(target)){
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // init: make "All" active
+        const defaultBtn = Array.from(buttons).find(b=>b.dataset.category === 'all') || buttons[0];
+        if (defaultBtn) {
+            setActiveButton(defaultBtn);
+            filterCategory(defaultBtn.dataset.category);
+        }
+
+        buttons.forEach(btn=>{
+            btn.addEventListener('click', ()=>{
+                setActiveButton(btn);
+                filterCategory(btn.dataset.category);
+            });
+        });
+    })();
+</script>
+
+
+<script>
+    // Recipe data (you can move this to a separate JSON file)
+    const recipes = {
+        'spicy-tomato-pasta': {
+            title: 'Spicy Tomato Pasta',
+            image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAgKyvDOX2deIPwymVzn19Y3l4zTURt4O7WrqijavBJSr4TsgdP7bmPOs6GyTc8sjrQLBnYjOZcxMzq9nqtdQXx2JRkmLZz7pL98QcU0sQPyde7wTPCP9RC1ky67vA65xS_Svdtu5nFNhlIbww5EJuKYT52UyB4Ih7JPC2TQoMHysNpIpy1JmgTiMk_V7a5-dE285AVoux947YokjXLdC_YGNI4eYsQodnuxANLEm4NCgzfjrnjPbDJ7WKw_bfdVLYWwgmyUa8Xa9n0',
+            ingredients: [
+                '400g spaghetti',
+                '2 cans chopped tomatoes',
+                '4 cloves garlic, minced',
+                '2 red chilies, finely chopped',
+                'Fresh basil',
+                'Olive oil',
+                'Salt and pepper to taste'
+            ],
+            instructions: [
+                'Boil pasta according to package instructions',
+                'Sauté garlic and chilies in olive oil',
+                'Add tomatoes and simmer for 15 minutes',
+                'Combine sauce with pasta',
+                'Garnish with fresh basil'
+            ]
+        },
+         'chocolate-chip-cookies': {
+            title: 'Chocolate Chip Cookies',
+            image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBGqS_pESh72SRXbmiiVvgvFU_fdmtmPSMDAx200ePnUQUjfym_giVPtIIqNlIQWy4qFJTwWYCHaaJqSDCYnXOY4elpNejoUrYGI40Js_kaTg2Ksdj92htsTxDu_1CiFpijIubeVj1lQRcTgeMhsnHsgNAdRotudLVMaapPLZha260gtHY2dVhYGbsSa9uWSb2iA4-kzXO0YHLU3PevsOpsYF95EeqaXQdyZIFEA9-vaY19T-yIzjX4qUjPGdkDHFP5oOgMhrmA9Fot',
+            ingredients: [
+                '2 1/4 cups all-purpose flour',
+                '1 tsp baking soda',
+                '1 cup butter, softened',
+                '3/4 cup granulated sugar',
+                '3/4 cup brown sugar',
+                '1 tsp vanilla extract',
+                '2 large eggs',
+                '2 cups chocolate chips'
+            ],
+            instructions: [
+                'Preheat oven to 375°F (190°C)',
+                'Combine flour and baking soda in a small bowl',
+                'Beat butter, sugars, and vanilla in a large mixer bowl until creamy',
+                'Add eggs one at a time, beating well after each addition',
+                'Gradually beat in flour mixture',
+                'Stir in chocolate chips',
+                'Drop by rounded tablespoon onto ungreased baking sheets',
+                'Bake for 9-11 minutes or until golden brown'
+            ]
+        },
+        'avocado-toast': {
+            title: 'Avocado Toast',
+            image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBzub7wYrzqeRZdrXRvnkNRI9_4hOvemN2EaFlFF6iN_zArme7fFm7Dhq2itVnavDkeKufEt2JjoKu7fy3D4KBejxCO9moWID4u0dzeqhg0fbEF7PGOQgiv8GGVOMBy-zAXDI7XAbu1wxMzZI28gWxJfx7yzV4jECqi_fkwqt-_K-hFw29dL5CCgRj2OziUBYQMU5-1yUGI_jt-6h0K0ihjDeFvfFP0hhxf93TxTO2_r3wuGx7Ro94sn6Gb5E3iJZPNYe1OaFwzHUzR',
+            ingredients: [
+                '2 slices of bread',
+                '1 ripe avocado',
+                'Salt and pepper to taste',
+                'Red pepper flakes (optional)',
+                'Lemon juice (optional)'
+            ],
+            instructions: [
+                'Toast the bread slices to your liking',
+                'Mash the avocado in a bowl and season with salt, pepper, and lemon juice if using',
+                'Spread the mashed avocado evenly on the toasted bread',
+                'Sprinkle red pepper flakes on top if desired'
+            ]
+        },
+        'chicken-dum-biryani': {
+            title: 'Chicken Dum Biryani',
+            image: 'https://tawasigdi.in/wp-content/uploads/2025/06/thumb__1200_0_0_0_auto.jpg',
+            ingredients: [
+                '2 cups basmati rice',
+                '500g chicken, cut into pieces',
+                '1 cup yogurt',
+                '2 onions, thinly sliced',
+                '2 tomatoes, chopped',
+                '4 cups water',
+                'Biryani spices (bay leaves, cinnamon, cloves, cardamom)',
+                'Fresh coriander and mint leaves',
+                'Ghee or oil',
+                'Salt to taste'
+            ],
+            instructions: [
+                'Wash and soak the rice for 30 minutes',
+                'Marinate chicken with yogurt and spices for at least 1 hour',
+                'Fry onions until golden brown and set aside half for garnish',
+                'Cook tomatoes with spices until soft',
+                'Add marinated chicken and cook until done',
+                'Boil rice with biryani spices until 70% cooked',
+                'Layer chicken and rice in a pot, garnish with fried onions, coriander, and mint',
+                'Seal the pot and cook on low heat for 20-25 minutes (dum cooking)'
+            ]
+        },
+            'blueberry-muffins': {
+                title: 'Blueberry Muffins',
+                image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCQaikFnrw-lkkg_Q3e0sQoFTNf0mopp1lhr1rHJAO5eULS1NzQARt0FnzOJyq-YY8_chGF6D92FTjJss3TxQ-iCdgk1xhnVvXLksLkyun2Djn21a2aZ5GR4O0vl2-AIjkRIzF7xJYBDMAzQ7og5Yb5_AnxPD_RpgfgaFWGHc8y9Of_CkiwST7h25EvSG2nGwmH59EgTbAkyurfi0XBwjeMHAf2Qt7Y6GGI73q3r9th2bjm7ACZOXc-uml8dp59Vv05EPvqgDcpZhFl',
+                ingredients: [
+                    '2 cups all-purpose flour',
+                    '1/2 cup sugar',
+                    '1 tbsp baking powder',
+                    '1/2 tsp salt',
+                    '1 cup milk',
+                    '1/3 cup vegetable oil',
+                    '1 large egg',
+                    '1 cup fresh blueberries'
+                ],
+                instructions: [
+                    'Preheat oven to 400°F (200°C) and line a muffin tin with paper liners',
+                    'In a large bowl, combine flour, sugar, baking powder, and salt',
+                    'In another bowl, whisk together milk, oil, and egg',
+                    'Pour wet ingredients into dry ingredients and mix until just combined',
+                    'Fold in blueberries gently',
+                    'Spoon batter into muffin cups and bake for 20-25 minutes or until a toothpick comes out clean'
+                ]
+            },
+        'beef-stir-fry': {
+            title: 'Beef Stir-Fry',
+            image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC3CwVHXdZNAw17amy7lzA3RXpnUiQG6GncVER23tJ7YI4BT6P2dt7Go5HRaQFyNGE3c-SmOlEaZIBc4hwQutgcD949Q6GTgxdfuDMrmmdeBJ3C_Sgzmm5U0MaHaVo9BPOwUuUA9oaR2yGqdluZbb3hbOF2UAp9wv1NnLynZWYNj08zIlFTTz3zi0E1x_VifaSpWkDtzaCtlaqySoBf2EeiRnHseoA2J7qrXsuSzBV7CmhUPVoeZ8AVc-ibJAMn30tcDwIiqJdkNYj-',
+            ingredients: [
+                '500g beef, thinly sliced',
+                '2 cups mixed vegetables (bell peppers, broccoli, carrots)',
+                '3 cloves garlic, minced',
+                '1/4 cup soy sauce',
+                '2 tbsp oyster sauce',
+                '1 tbsp cornstarch',
+                '1/2 cup beef broth',
+                '2 tbsp vegetable oil'
+            ],
+            instructions: [
+                'In a bowl, mix soy sauce, oyster sauce, cornstarch, and beef broth',
+                'Heat oil in a wok or large pan over high heat',
+                'Add garlic and stir-fry until fragrant',
+                'Add beef and cook until browned',
+                'Add vegetables and stir-fry for 3-4 minutes',
+                'Pour in the sauce mixture and cook until the sauce thickens'
+            ]
+        },
+        'pancakes': {
+            title: 'Pancakes',
+            image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDUfQuPcmyN9q7UXVoyNake_3vkQxQuSTB4jSdm2nUieu69w_Dw2b6elPMM1_h9ssYwNR_1o8rlDMYoWitrC9SH8mhThcBCP61W3VXasiqp1WvYUFg2Q9yUc55GstoW4gl1dlZdxTN_izyhzi9m4nRmKXUsYkE6EazAuIQMefDrvjKsyHCJtxuA3jBtY4shiPAs35JrS-W8Rac9eSeU-XCKJP5CKce-S8kZMUk7tUk5oR-EQgHv7gva8EtzsoMZtaUXsgKEgHB2QyrG',
+            ingredients: [
+                '1 1/2 cups all-purpose flour',
+                '3 1/2 tsp baking powder',
+                '1 tsp salt',
+                '1 tbsp sugar',
+                '1 1/4 cups milk',
+                '1 egg',
+                '3 tbsp butter, melted'
+            ],
+            instructions: [
+                'In a large bowl, sift together the flour, baking powder, salt, and sugar',
+                'Make a well in the center and pour in the milk, egg, and melted butter; mix until smooth',
+                'Heat a lightly oiled griddle or frying pan over medium-high heat',
+                'Pour or scoop the batter onto the griddle, using approximately 1/4 cup for each pancake',
+                'Brown on both sides and serve hot'
+            ]
+        },
+        'cheesecake-slice': {
+            title: 'Cheesecake Slice',
+            image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB2ZbDYb3A8_uJwXbw0zVsi1uHxyAN2FgA7iSiNxJUZEwvzhWdTTIfeIzXHltUpHra8c5U3pZrBgTu6bG_TWY2Dz8ebeh__HvjLkwKH4oKHNjG6_g4bu2U03t6gfw3EqJgxTZRShb62i1d-RrnycgZX8dlqf3kMfiWSFcYqSVyMnMZVz4uafCpXCpgU1b6sUadHEODgaEjTaC12y5UbX78HNJeRLudSZ3lH7Vnw_GIFVnDtOs3yibyWcjxfmMdU6bhVZGtnNe2sC1rN',
+            ingredients: [
+                '200g digestive biscuits, crushed',
+                '100g butter, melted',
+                '600g cream cheese, softened',
+                '200g sugar',
+                '200ml sour cream',
+                '3 eggs',
+                '1 tsp vanilla extract'
+            ],
+            instructions: [
+                'Preheat oven to 325°F (160°C)',
+                'Mix crushed biscuits with melted butter and press into the base of a springform pan',
+                'Beat cream cheese and sugar until smooth',
+                'Add sour cream, eggs, and vanilla extract; mix well',
+                'Pour mixture over the biscuit base',
+                'Bake for 50-60 minutes or until the center is almost set',
+                'Cool and refrigerate for at least 4 hours before serving'
+            ]
+        }
+        
+        // Add more recipes here
+    };
+
+    // Modal functionality
+    const modal = document.getElementById('recipe-modal');
+    const modalContent = modal.querySelector('.bg-white');
+    const closeButton = document.getElementById('close-modal');
+
+    // Add click handlers to recipe cards
+    document.querySelectorAll('main > div').forEach(card => {
+        card.addEventListener('click', (e) => {
+            e.preventDefault();
+            const recipeId = card.querySelector('p').textContent.toLowerCase().replace(/\s+/g, '-');
+            const recipe = recipes[recipeId];
+            
+            if (recipe) {
+                document.getElementById('modal-title').textContent = recipe.title;
+                document.getElementById('modal-image').src = recipe.image;
+                
+                // Populate ingredients
+                const ingredientsList = document.getElementById('ingredients-list');
+                ingredientsList.innerHTML = recipe.ingredients.map(i => `<li>${i}</li>`).join('');
+                
+                // Populate instructions
+                const instructionsList = document.getElementById('instructions-list');
+                instructionsList.innerHTML = recipe.instructions.map(i => `<li>${i}</li>`).join('');
+                
+                // Show modal with animation
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                // Trigger animation
+                setTimeout(() => {
+                    modalContent.classList.remove('opacity-0', 'translate-y-4');
+                }, 10);
+            }
+        });
+    });
+
+    // Close modal
+    closeButton.addEventListener('click', () => {
+        modalContent.classList.add('opacity-0', 'translate-y-4');
+        setTimeout(() => {
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }, 300);
+    });
+
+    // Close modal when clicking outside
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            closeButton.click();
+        }
+    });
+
+</script>
+</body></html>

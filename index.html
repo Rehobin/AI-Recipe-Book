@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RADAN</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f2780d",
+                        "background-light": "#f8f7f5",
+                        "background-dark": "#221810",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .fade-out {
+            animation: fadeOut 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+            }
+        }
+
+        [data-expanded="true"] .content-wrapper {
+        max-height: 500px;
+        transition: max-height 0.3s ease-in-out;
+        }
+
+        [data-expanded="false"] .content-wrapper {
+            max-height: 80px;
+            transition: max-height 0.3s ease-in-out;
+        }
+
+        .content-wrapper {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body id="home" class="bg-background-light dark:bg-background-dark font-display">
+     <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="refresh.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<header class="fixed top-0 left-0 right-0 z-10 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="px-4 md:px-10 lg:px-40 flex justify-center">
+<div class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/20 dark:border-primary/30 w-full max-w-[960px] py-3">
+<div class="flex items-center gap-4 text-zinc-900 dark:text-zinc-50">
+<span class="material-symbols-outlined text-primary text-2xl">
+                                lunch_dining
+                            </span>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">RADAN</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-9">
+<a class="text-zinc-900 dark:text-zinc-50 text-sm font-medium leading-normal" href="#home">Home</a>
+<a class="text-zinc-900 dark:text-zinc-50 text-sm font-medium leading-normal" href="#Recipes">Recipes</a>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<a href="recipe.html"><span class="truncate">Explore Recipes</span></a>
+</button>
+</div>
+<button class="md:hidden flex items-center justify-center text-zinc-900 dark:text-zinc-50">
+<span class="material-symbols-outlined">
+                                menu
+                            </span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex flex-col items-center">
+<div class="w-full max-w-[960px] px-4 md:px-10 lg:px-0">
+<div class="relative w-full h-[480px] md:h-[600px] mt-20 rounded-xl overflow-hidden" id="hero-slideshow">
+    <!-- background slides: add class "slide" and explicit opacity classes -->
+    <div class="absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out opacity-100 slide" data-alt="A platter of delicious food" style='background-image: linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAWVV8ujxcGICZdwqlvveFB7dxrh2Swz5KtmF5WJzF64hU5b02vJxdhV8puJmCxXTmT_dzIeNpgisU_NAmf1bH_Qjw7LPejTAdEJjqZ7MhS2ZMNVlkh8bD6xb31ArEGBxZnFIBqfG4KhSNNkvsjHoXDCB6DjFcb4dcC7Vfc7MOImzQFh-dE5KobqYGAJyCbLeIBC3pbcIx57oOe48tXB-evpmtLfpkhNEJbCmzXcIaqUfjdrVzHESh1j3I6T6X2lEwDSBmndAvaCIhp");'></div>
+    <div class="absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out opacity-0 slide" data-alt="Fried Chicken" style='background-image: linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%), url("https://content.jdmagicbox.com/comp/kadapa/i6/9999p8562.8562.230625105325.g2i6/catalogue/sunrise-restaurant-porumamilla-kadapa-food-court-43hcrsgjds.jpg");'></div>
+    <div class="absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out opacity-0 slide" data-alt="Avocado toast with a poached egg" style='background-image: linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAAJmZvGcVtkUs-51fneyqI4cI1lFfEq5qMFjIDKkmOOWa3Dn9214ynY3IV-9DX-9-8XjBqz6R0M080lRMwazvRKrsZ1ItMBt4C0QBLR_c_RE_gCCm0NbK-MoFuP9Pct_LP2XH_N9LdXIbL5AlTn_wh1jNf7e-vjKlBaWtCHW_9XjmefkTTEhLNIe6SrGjVoIj3JXlYDPT5JeyJdQkjgmySRlByX9H2OEjwIW-7h40kwJrp0a0f4NwbroIoq1G_WwgMgu25H0Oq9IH9");'></div>
+    <div class="absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out opacity-0 slide" data-alt="A colorful salad in a bowl" style='background-image: linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuCM7-KHLH2Jt8vK2UZCAaJtWEWcoGvTr83TyUAla4i7pagEdnvsfX1Sh4mxlygQQieekEyeAXO8NMkwrwq4q4BrhEvkRilsY0ktpETp-DbmLd-W64o6BSTONlGoTbOr5VeWn1SDaYkZUwo-gSr0ojul0525eq-TOVaAF8yYWoOINJ4_ZPA5HYorAiaJ9qyza7GZBGW9bTlujT_VYAQsHtenX8p9KZ3cJHoXAbJCJMkd7Ms-70mgMsm0AqW6mx2Nu0hC4_Rza3XZWVGq");'></div>
+    <div class="absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out opacity-100 slide" data-alt="puffs" style='background-image: linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%), url("https://s3.us-east-2.amazonaws.com/solofoods-s3/Recipe-categories/cookie-category.jpg");'></div>
+    <div class="absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ease-in-out opacity-0 slide" data-alt="Chicken Rost" style='background-image: linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 100%), url("https://media.istockphoto.com/id/471614507/photo/indian-chicken-curry.jpg?s=612x612&w=0&k=20&c=uT5QbV1SD6Hux043sAhsm5IyVxAGzNt47r6nL1YyIQc=");'></div>
+
+    <!-- keep the overlay but do NOT add "slide" so it's never hidden by the slideshow script -->
+    <h2 class="text-base font-normal leading-normal md:text-lg">
+            RECIPE BOOK
+        </h2>
+    <div class="relative z-10 flex flex-col items-center justify-center h-full gap-6 text-center text-white p-4">
+        <h1 class="text-4xl font-black leading-tight tracking-[-0.033em] md:text-6xl">
+            Discover Delicious Recipes
+        </h1>
+        <h2 class="text-base font-normal leading-normal md:text-lg">
+            Find inspiration for your next meal with our collection of easy-to-follow recipes.
+        </h2>
+        <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-12 px-5 bg-primary text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+            <a href="recipe.html"><span class="truncate">Explore Recipes</span></a>
+        </button>
+    </div>
+</div>
+<h2 id="Recipes" class="text-zinc-900 dark:text-zinc-50 text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-10">Featured Recipes</h2>
+<div class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 p-4">
+<div class="flex flex-col gap-3 pb-3">
+<a href="recipe.html">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl" data-alt="A vibrant green pasta dish" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAmTAevS7m0SsbQgo7adE53GnlchtFTin_Iaz0uvnsvVhTMcBS5jja4zJop58MFs2QtdO3lTQu7eO-6A2KURDXJdXxCxZ08pYISBS10rhRn2On7fq_Oo3UTgl4mIBYVMjtQU4U-7uPsx3EYGOgbhVekKXkOtDFfMYGNsFOoThvFmurVBRAfuAp1LyieJzItpYyw77g5smu9L5KdzMO0W5JLUnYLZ3JHA2qVY1rClcmdOrEbcFQHUruybRCg472ilvooKYcExwuWlUuN");'></div>
+<div>
+<p class="text-zinc-900 dark:text-zinc-50 text-base font-medium leading-normal">Green Goddess Pasta</p>
+<p class="text-zinc-500 dark:text-zinc-400 text-sm font-normal leading-normal">A fresh and zesty pasta salad.</p>
+</div></a>
+</div>
+<div class="flex flex-col gap-3 pb-3">
+<a href="recipe.html">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl" data-alt="A stack of fluffy pancakes with berries" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCBI-TQn1_0fceLXWq6xGE4aXsn5bKjbYDULyDhJVLTu9cNCrVoEA6FWr2PP35fAsf-Ydv5sL2Iq2hdF7hQegB0U43s4co57D1H0RN7hGY_PxaYKLslPJbM32Qj-1NAZHtVLBJceqMI6VM9CBvX7Tw1KX5D-LxBwVqoQPtBJPGoIIDqes4JYg2MvQMMc6ND4r-_4Ats6mxTl-dLJOkVCtjNNkpNXKjhAeI8AcUVBFDutFIxndFu1ukpJ-JM6KOcnV5yspDOW0aBZGDX");'></div>
+<div>
+<p class="text-zinc-900 dark:text-zinc-50 text-base font-medium leading-normal">Berry Bliss Pancakes</p>
+<p class="text-zinc-500 dark:text-zinc-400 text-sm font-normal leading-normal">Fluffy pancakes topped with fresh berries.</p>
+</div></a>
+</div>
+<div class="flex flex-col gap-3 pb-3">
+<a href="recipe.html">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl" data-alt="A pink smoothie bowl with fruits" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCMVW7cbMk1625gP2D9frTNf4v6sOxMVS7xRo7Ztv5z3xqoR7u8JRV1-WSWoJXKZE5veTthc1nftUTjGQeYJJlwZiYoWucVy1P9tI9GwEdjIncbjHbm9uYp_M-Zq_Ff1u-FvPOevLIwwbNDKAz8SbVyXqfVAlIG20D6ocJdfIRP0FSaC13831Ebs5DLwE6H2dv1tcBCY_Uia5h2P5OsokYgUwisl791o20c_CS4_NdAAlgtmdhGHqurSh8U-F1tUPjD-yIormjokOea");'></div>
+<div>
+<p class="text-zinc-900 dark:text-zinc-50 text-base font-medium leading-normal">Dragon Fruit Smoothie Bowl</p>
+<p class="text-zinc-500 dark:text-zinc-400 text-sm font-normal leading-normal">A vibrant and healthy breakfast bowl.</p>
+</div></a>
+</div>
+<div class="flex flex-col gap-3 pb-3">
+<a href="recipe.html">
+<div class="w-full bg-center bg-no-repeat aspect-square bg-cover rounded-xl" data-alt="A yellow curry dish" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDfbBmHczbGgWvl5OS7gpZg3trQt-Y-teZKxBFgGIM9lhpqAp5hNtfB9QW3KAxfv6Dtzg536De-qAJ3pY9_UpZb2OnFLU0cHdv6JtacTW4lg-1u0KWD7pRY4HCRsO04aD9a7vKE3buiRBR-lpjJDhnkxp8lNSBQ5ZM-IDRcyASwrkhE_S1KVVTjRfD15VtbpoBRkdP3vilB6fYJpMV1waPtA2IXS1g4sEBnHZKb8Bl7Li0NeLINwDzJwHipXyGuKfoOKkyCiD0ZiBvg");'></div>
+<div>
+<p class="text-zinc-900 dark:text-zinc-50 text-base font-medium leading-normal">Sunshine Turmeric Curry</p>
+<p class="text-zinc-500 dark:text-zinc-400 text-sm font-normal leading-normal">A warm and comforting yellow curry.</p>
+</div></a>
+</div>
+</div>
+<h2 class="text-zinc-900 dark:text-zinc-50 text-[22px] font-bold leading-tight tracking-[-0.015em] px-4 pb-3 pt-5">Latest from the Blog</h2>
+<div class="flex overflow-x-auto [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+<div class="flex items-stretch p-4 gap-4">
+    <div class="flex h-full flex-1 flex-col gap-4 rounded-xl bg-background-light dark:bg-background-dark shadow-[0_0_4px_rgba(0,0,0,0.1)] min-w-72 transition-all duration-300" data-expanded="false">
+        <div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-xl flex flex-col" data-alt="A colorful display of various spices" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB26C-VIszDbDPLwdN_6q23F9t1E4YH-wKH8ZPCrGpcuT4n2Nxv1KfyA02MSlh453gUVJ7mdK-8hYHnb4HZ8NcjHKstrbJxw-Y9WloTk1h-YdWjSvq6LSKtUQGrP3PVXh9BXwvLyHhHE0_gb3thT5WHJeDn3VROiC2IH02gy0_9_U76gRjw1zkUIkjByAFA--CDJq2O5VGYT5temssAIkhjJqDzDZc8dVc8h2bEiy1KVaPiGY7ZQmxEQKndVhoJ15tmk4oKqkcyrT8R");'></div>
+        <div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+            <div>
+                <p class="text-zinc-900 dark:text-zinc-50 text-base font-medium leading-normal">The Ultimate Guide to Spices</p>
+                <p class="text-zinc-500 dark:text-zinc-400 text-sm font-normal leading-normal">Unlock flavors you never knew existed.</p>
+                <div class="hidden extra-content mt-4">
+                    <h3 class="text-zinc-900 dark:text-zinc-50 font-medium mb-2">Key Points:</h3>
+                    <ul class="list-disc pl-5 text-zinc-500 dark:text-zinc-400 text-sm">
+                        <li>Understanding different spice categories</li>
+                        <li>Storage and shelf life tips</li>
+                        <li>Essential spice combinations</li>
+                        <li>Building your spice collection</li>
+                        <li>Grinding and toasting techniques</li>
+                    </ul>
+                </div>
+            </div>
+            <button class="read-more-btn flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-primary/20 dark:bg-primary/30 text-zinc-900 dark:text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/30 dark:hover:bg-primary/40 transition-colors">
+                <span class="truncate">Read More</span>
+            </button>
+        </div>
+    </div>
+    <!-- Add similar structure for other blog cards with their specific content -->
+     <div class="flex h-full flex-1 flex-col gap-4 rounded-xl bg-background-light dark:bg-background-dark shadow-[0_0_4px_rgba(0,0,0,0.1)] min-w-72 transition-all duration-300" data-expanded="false">
+        <div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-xl flex flex-col" data-alt="A person kneading dough" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDpcu96NKQo-KiM3uUuF9flVjI2gE8JvI8N2jX6PjcGWV0QHzG9deOfw5qpzgdF8OZgbkNjVGYTRCHmt_sZry_sIupj2Z4xBzyIpsBQPf50GczQcoKsiUHEdyEZBkrR0QPwZOaJufUVJ4TR0RaBsIdgyMPWeBX-WtlYE6s57DOtW_0O4QRRuyh-q_V0upeI3LVFDZGb3-lQERDmuNpo1ykPo3knEUl8Rukj7-wBCTkA15AeKpxzqEc2ydPv-90wz0TT9qPyvJUvKbJQ");'></div>
+        <div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+            <div>
+                <p class="text-zinc-900 dark:text-zinc-50 text-base font-medium leading-normal">Baking 101: Sourdough Starters</p>
+                <p class="text-zinc-500 dark:text-zinc-400 text-sm font-normal leading-normal">Everything you need to know to get started.</p>
+                <div class="hidden extra-content mt-4">
+                    <h3 class="text-zinc-900 dark:text-zinc-50 font-medium mb-2">Key Points:</h3>
+                    <ul class="list-disc pl-5 text-zinc-500 dark:text-zinc-400 text-sm">
+                        <li>Understanding different Baking categories</li>
+                        <li>Feeding schedule</li>
+                        <li>Storage</li>
+                        <li>Discarding</li>
+                        <li>Baking</li>
+                    </ul>
+                </div>
+            </div>
+            <button class="read-more-btn flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-primary/20 dark:bg-primary/30 text-zinc-900 dark:text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/30 dark:hover:bg-primary/40 transition-colors">
+                <span class="truncate">Read More</span>
+            </button>
+        </div>
+    </div>
+    <!-- Add similar structure for other blog cards with their specific content -->
+     <div class="flex h-full flex-1 flex-col gap-4 rounded-xl bg-background-light dark:bg-background-dark shadow-[0_0_4px_rgba(0,0,0,0.1)] min-w-72 transition-all duration-300" data-expanded="false">
+        <div class="w-full bg-center bg-no-repeat aspect-video bg-cover rounded-xl flex flex-col" data-alt="A set of sharp kitchen knives" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAx0aKK_Dr0xW41Y31wc-aNOvFJGNjw4uRsPY5EOHcmmLjX79pO3SFXjPizJIW8NZgJMYg0uA4HPDaMRFR-ho9wlMBoPnlaYpxLuTTcklWaoT5cRPC6YwrQrZxz-NjpBTAtAPa4qzSDSym33Rf01JvBJWk8gyze27H8ZYR68vsxD__zh6rXRVf1RNNWiPY1Vtkwia3WIov4B-Ur5Cdlw9pTSMjSYNpIS4KZVZCIqpmX7T5D3AQfnc1JDxifAXLNNF6Es53h9MpR2LF1");'></div>
+        <div class="flex flex-col flex-1 justify-between p-4 pt-0 gap-4">
+            <div>
+                <p class="text-zinc-900 dark:text-zinc-50 text-base font-medium leading-normal">Mastering Knife Skills</p>
+                <p class="text-zinc-500 dark:text-zinc-400 text-sm font-normal leading-normal">Chop like a pro with these essential tips.</p>
+                <div class="hidden extra-content mt-4">
+                    <h3 class="text-zinc-900 dark:text-zinc-50 font-medium mb-2">Key Points:</h3>
+                    <ul class="list-disc pl-5 text-zinc-500 dark:text-zinc-400 text-sm">
+                        <li>Grip and safety</li>
+                        <li>Basic techniques</li>
+                        <li>Slicing</li>
+                        <li>Chopping/Dicing</li>
+                        <li>Rock chop</li>
+                    </ul>
+                </div>
+            </div>
+            <button class="read-more-btn flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-primary/20 dark:bg-primary/30 text-zinc-900 dark:text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/30 dark:hover:bg-primary/40 transition-colors">
+                <span class="truncate">Read More</span>
+            </button>
+        </div>
+    </div>
+</div>
+</div>
+
+<footer class="mt-10 border-t border-primary/20 dark:border-primary/30 py-10 px-4">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-4 text-zinc-900 dark:text-zinc-50">
+<span class="material-symbols-outlined text-primary text-2xl">
+                                    lunch_dining
+                                </span>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">RADAN</h2>
+</div>
+<div class="flex gap-4">
+<a class="text-zinc-500 dark:text-zinc-400 hover:text-primary transition-colors" href="#">Instagram</a>
+<a class="text-zinc-500 dark:text-zinc-400 hover:text-primary transition-colors" href="#">YouTube</a>
+</div>
+</div>
+<p class="text-center text-zinc-500 dark:text-zinc-400 text-xs mt-8">© 2025 Recipes Book. All rights reserved.</p>
+</footer>
+</div>
+</main>
+</div>
+</div>
+<script>
+    // only target elements with the "slide" class
+    const slides = Array.from(document.querySelectorAll('#hero-slideshow .slide'));
+    let currentSlide = 0;
+
+    function showSlide(index) {
+        slides.forEach((s, i) => {
+            s.classList.toggle('opacity-100', i === index);
+            s.classList.toggle('opacity-0', i !== index);
+        });
+    }
+
+    function nextSlide() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+    }
+
+    // ensure initial state
+    showSlide(currentSlide);
+
+    // slower interval so users can see overlay for longer, adjust as needed
+    setInterval(nextSlide, 3000);
+
+    document.querySelectorAll('.read-more-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const card = this.closest('[data-expanded]');
+            const extraContent = card.querySelector('.extra-content');
+            const isExpanded = card.getAttribute('data-expanded') === 'true';
+            
+            // Toggle current card
+            card.setAttribute('data-expanded', !isExpanded);
+            extraContent.classList.toggle('hidden');
+            this.textContent = isExpanded ? 'Read More' : 'Show Less';
+        });
+    });
+</script>
+
+<script>
+(function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="jfRoQv8jivMRkjo8Jepkj";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+</script>
+</body></html>

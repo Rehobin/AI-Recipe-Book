@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RecipeApp</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#f2780d",
+                        "background-light": "#F5F5F5",
+                        "background-dark": "#424242",
+                        "orange": "#FF7043",
+                        "green": "#66BB6A",
+                        "yellow": "#FFEE58",
+                        "pink": "#EC407A",
+                        "dark-gray": "#424242"
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-4 md:px-10 lg:px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-7xl flex-1">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 dark:border-gray-700 px-4 sm:px-6 lg:px-10 py-3">
+<div class="flex items-center gap-4 text-zinc-900 dark:text-zinc-50">
+<span class="material-symbols-outlined text-primary text-2xl">
+                                lunch_dining
+                            </span>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">RADAN</h2>
+</div>
+ <div class="flex gap-2">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<a href="form.html"><span class="truncate">ADD Recipe</span></a>
+</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-xl h-10 px-4 bg-primary text-white text-sm font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors">
+<a href="index.html"><span class="truncate">BACK</span></a>
+</button>
+</div>
+</header>
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 md:p-6">
+<div class="flex gap-2 sm:gap-3 overflow-x-auto pb-2">
+    <button class="filter-btn flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg px-4" data-category="all">
+        <p class="text-sm font-medium leading-normal">All</p>
+    </button>
+    <button class="filter-btn flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-dark-gray/50 px-4 text-dark-gray dark:text-white" data-category="breakfast">
+        <p class="text-sm font-medium leading-normal">Breakfast</p>
+    </button>
+    <button class="filter-btn flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-dark-gray/50 px-4 text-dark-gray dark:text-white" data-category="dinner">
+        <p class="text-sm font-medium leading-normal">Dinner</p>
+    </button>
+    <button class="filter-btn flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-lg bg-white dark:bg-dark-gray/50 px-4 text-dark-gray dark:text-white" data-category="dessert">
+        <p class="text-sm font-medium leading-normal">Dessert</p>
+    </button>
+</div>
+</div>
+<main class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-4 md:p-6">
+<div class="flex flex-col gap-3 pb-3 bg-white dark:bg-dark-gray/50 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1" data-categories="dessert">
+<a class="block" href="#">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="Panna Cotta" style='background-image: url("https://static.vecteezy.com/system/resources/thumbnails/035/985/777/small/ai-generated-tcookie-plate-dessert-food-photo.jpg");'></div>
+<div class="p-4">
+<p class="text-dark-gray dark:text-white text-lg font-bold leading-normal">Panna Cotta</p>
+<span class="inline-block bg-pink text-white text-xs font-semibold mt-2 px-2.5 py-1 rounded-full">Dessert</span>
+</div>
+</a>
+</div>
+<div class="flex flex-col gap-3 pb-3 bg-white dark:bg-dark-gray/50 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1" data-categories="dinner">
+<a class="block" href="#">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="Chicken Tikka Masala" style='background-image: url("https://sharedappetite.com/wp-content/uploads/2020/12/chicken-tikka-masala-5.jpg");'></div>
+<div class="p-4">
+<p class="text-dark-gray dark:text-white text-lg font-bold leading-normal">Chicken Tikka Masala</p>
+<span class="inline-block bg-orange text-white text-xs font-semibold mt-2 px-2.5 py-1 rounded-full">Dinner</span>
+</div>
+</a>
+</div>
+<div class="flex flex-col gap-3 pb-3 bg-white dark:bg-dark-gray/50 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1" data-categories="dessert">
+<a class="block" href="#">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="Chocolate Macarons" style='background-image: url("https://www.myweekendplan.com.my/wp-content/uploads/2020/05/15-Words-to-Describe-Your-Desserts-4.jpg");'></div>
+<div class="p-4">
+<p class="text-dark-gray dark:text-white text-lg font-bold leading-normal">Chocolate Macarons</p>
+<span class="inline-block bg-pink text-white text-xs font-semibold mt-2 px-2.5 py-1 rounded-full">Dessert</span>
+</div>
+</a>
+</div>
+<div class="flex flex-col gap-3 pb-3 bg-white dark:bg-dark-gray/50 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1" data-categories="dinner">
+<a class="block" href="#">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="A bowl of chicken curry" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAabXw0rGkEmiNRFBNrUVRh3VlWY4WNNhWjCJ9XtUfwjAgNVa10n1hAlcFrQrECvdxlyQH5O3bPYGER9e0oKoRjAQlvRD50mv8q6BcXi0PPVQsai1Rc10uPjGmU3FmQ0l6N_T5QZxUbXvt8oBrPgC74FOC0gzaRZ9ZdXyrAHhWXqVGI-I8bQ6GgEU8XEyOAiJVPATKEk4mmAeQewEK_fts0IuXLFJmJvk61hX7WrRo8PzCh0q2GpidBFOTdBdvuvy963rBYbpbUSIMd");'></div>
+<div class="p-4">
+<p class="text-dark-gray dark:text-white text-lg font-bold leading-normal">Chicken Curry</p>
+<span class="inline-block bg-orange text-white text-xs font-semibold mt-2 px-2.5 py-1 rounded-full">Dinner</span>
+</div>
+</a>
+</div>
+<div class="flex flex-col gap-3 pb-3 bg-white dark:bg-dark-gray/50 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1" data-categories="dinner">
+<a class="block" href="#">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="Ghee Dosa" style='background-image: url("https://res.cloudinary.com/hz3gmuqw6/image/upload/c_fill,q_auto,w_750,f_auto/f_auto/Appam-phpHhyuoS");'></div>
+<div class="p-4">
+<p class="text-dark-gray dark:text-white text-lg font-bold leading-normal">Ghee Dosa</p>
+<span class="inline-block bg-orange text-white text-xs font-semibold mt-2 px-2.5 py-1 rounded-full">Dinner</span>
+</div>
+</a>
+</div>
+<div class="flex flex-col gap-3 pb-3 bg-white dark:bg-dark-gray/50 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1" data-categories="dinner">
+<a class="block" href="#">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="Tandoori Roti" style='background-image: url("https://i.ytimg.com/vi/gLQaPYFmYYQ/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAciOVcdSXGTc0_pt4ECMF-JN24zw");'></div>
+<div class="p-4">
+<p class="text-dark-gray dark:text-white text-lg font-bold leading-normal">Tandoori Roti</p>
+<span class="inline-block bg-orange text-white text-xs font-semibold mt-2 px-2.5 py-1 rounded-full">Dinner</span>
+</div>
+</a>
+</div>
+<div class="flex flex-col gap-3 pb-3 bg-white dark:bg-dark-gray/50 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1" data-categories="dessert">
+<a class="block" href="#">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="Dark Chocolate Desserts" style='background-image: url("https://www.allrecipes.com/thmb/EcU-T8lod8SZLjxq1c_G0rECVGs=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/8626685-dark-chocolate-sheet-cake-with-dark-chocolate-frosting-photo-by-kim-747c4b3de7d2429d851671f5b4ebd298.jpg");'></div>
+<div class="p-4">
+<p class="text-dark-gray dark:text-white text-lg font-bold leading-normal">Dark Chocolate Desserts</p>
+<span class="inline-block bg-pink text-white text-xs font-semibold mt-2 px-2.5 py-1 rounded-full">Dessert</span>
+</div>
+</a>
+</div>
+<div class="flex flex-col gap-3 pb-3 bg-white dark:bg-dark-gray/50 rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1" data-categories="dessert">
+<a class="block" href="#">
+<div class="w-full bg-center bg-no-repeat aspect-video bg-cover" data-alt="Rasmalai" style='background-image: url("https://www.chefkunalkapur.com/wp-content/uploads/2021/06/Rasmalai-3-1300x867.jpg?v=1625130326");'></div>
+<div class="p-4">
+<p class="text-dark-gray dark:text-white text-lg font-bold leading-normal">Rasmalai</p>
+<span class="inline-block bg-pink text-white text-xs font-semibold mt-2 px-2.5 py-1 rounded-full">Dessert</span>
+</div>
+</a>
+</div>
+</main>
+<footer class="flex items-center justify-center p-4">
+<a class="flex size-10 items-center justify-center text-dark-gray dark:text-white" href="recipe.html">
+<span class="material-symbols-outlined">chevron_left</span>
+</a>
+<a class="text-sm font-normal leading-normal flex size-10 items-center justify-center text-dark-gray dark:text-white rounded-full" href="recipe.html">1</a>
+<a class="text-sm font-bold leading-normal tracking-[0.015em] flex size-10 items-center justify-center text-white rounded-full bg-primary" href="recipe2.html">2</a>
+<a class="flex size-10 items-center justify-center text-dark-gray dark:text-white" href="recipe2.html">
+<span class="material-symbols-outlined">chevron_right</span>
+</a>
+</footer>
+</div>
+</div>
+</div>
+</div>
+<div id="recipe-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+    <div class="bg-white dark:bg-dark-gray/95 w-[95%] max-w-4xl h-[90vh] rounded-2xl overflow-hidden opacity-0 translate-y-4 transition-all duration-300">
+        <div class="h-full flex flex-col">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-700">
+                <h2 id="modal-title" class="text-2xl font-bold text-dark-gray dark:text-white"></h2>
+                <button id="close-modal" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-white">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            
+            <!-- Modal Content -->
+            <div class="flex-1 overflow-y-auto p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="aspect-video rounded-xl overflow-hidden">
+                        <img id="modal-image" class="w-full h-full object-cover" src="" alt="">
+                    </div>
+                    <div class="flex flex-col gap-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-dark-gray dark:text-white mb-2">Ingredients</h3>
+                            <ul id="ingredients-list" class="list-disc pl-5 text-gray-600 dark:text-gray-300">
+                                <!-- Ingredients will be inserted here -->
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-dark-gray dark:text-white mb-2">Instructions</h3>
+                            <ol id="instructions-list" class="list-decimal pl-5 text-gray-600 dark:text-gray-300">
+                                <!-- Instructions will be inserted here -->
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // category filter behaviour
+    (function(){
+        const buttons = document.querySelectorAll('.filter-btn');
+        const cards = Array.from(document.querySelectorAll('main [data-categories]'));
+
+        // Helper to set active button visual state
+        function setActiveButton(activeBtn){
+            buttons.forEach(btn=>{
+                if (btn === activeBtn){
+                    btn.classList.remove('bg-white','text-dark-gray','dark:bg-dark-gray/50','dark:text-white');
+                    btn.classList.add('bg-orange','text-white');
+                } else {
+                    btn.classList.remove('bg-orange','text-white');
+                    btn.classList.add('bg-white','text-dark-gray','dark:bg-dark-gray/50','dark:text-white');
+                }
+            });
+        }
+
+        function filterCategory(cat){
+            const target = String(cat).toLowerCase();
+            cards.forEach(card=>{
+                const list = String(card.dataset.categories||'').toLowerCase().split(',').map(s=>s.trim()).filter(Boolean);
+                if (target === 'all' || list.includes(target)){
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // init: make "All" active
+        const defaultBtn = Array.from(buttons).find(b=>b.dataset.category === 'all') || buttons[0];
+        if (defaultBtn) {
+            setActiveButton(defaultBtn);
+            filterCategory(defaultBtn.dataset.category);
+        }
+
+        buttons.forEach(btn=>{
+            btn.addEventListener('click', ()=>{
+                setActiveButton(btn);
+                filterCategory(btn.dataset.category);
+            });
+        });
+    })();
+</script>
+
+
+<script>
+    // Recipe data (you can move this to a separate JSON file)
+    const recipes = {
+        "Panna Cotta": {
+            image: "https://static.vecteezy.com/system/resources/thumbnails/035/985/777/small/ai-generated-tcookie-plate-dessert-food-photo.jpg",
+            ingredients: [
+                "2 cups heavy cream",
+                "1 cup whole milk",
+                "1/2 cup sugar",
+                "1 packet unflavored gelatin",
+                "1 tsp vanilla extract"
+            ],
+            instructions: [
+                "Sprinkle gelatin over 1/4 cup of cold milk and let it bloom for 5 minutes.",
+                "In a saucepan, heat the heavy cream, remaining milk, and sugar until the sugar dissolves.",
+                "Remove from heat and stir in the bloomed gelatin and vanilla extract.",
+                "Pour into molds and refrigerate for at least 4 hours until set."
+            ]
+        },
+        "Chicken Tikka Masala": {
+            image: "https://sharedappetite.com/wp-content/uploads/2020/12/chicken-tikka-masala-5.jpg",
+            ingredients: [
+                "1 lb chicken breast, cubed",
+                "1 cup yogurt",
+                "2 tbsp tikka masala spice mix",
+                "1 onion, chopped",
+                "2 cloves garlic, minced",
+                "1 cup tomato sauce",
+                "1/2 cup heavy cream"
+            ],
+            instructions: [
+                "Marinate chicken in yogurt and tikka masala spice mix for at least 1 hour.",
+                "Grill or broil the chicken until cooked through.",
+                "In a pan, sauté onion and garlic until soft.",
+                "Add tomato sauce and simmer for 10 minutes.",
+                "Stir in heavy cream and add grilled chicken. Cook for another 5 minutes."
+            ]
+        },
+        'Chocolate Macarons': {
+            image: "https://www.myweekendplan.com.my/wp-content/uploads/2020/05/15-Words-to-Describe-Your-Desserts-4.jpg",
+            ingredients: [
+                "1 cup almond flour",
+                "1 3/4 cups powdered sugar",
+                "3 large egg whites",
+                "1/4 cup granulated sugar",
+                "2 tbsp cocoa powder"
+            ],
+            instructions: [
+                "Sift together almond flour, powdered sugar, and cocoa powder.",
+                "In a separate bowl, beat egg whites until foamy, then gradually add granulated sugar and beat to stiff peaks.",
+                "Fold dry ingredients into egg whites until smooth.",
+                "Pipe onto baking sheets and let sit for 30 minutes before baking at 300°F for 15-18 minutes."
+            ]
+        },
+        'Chicken Curry': {
+            image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAabXw0rGkEmiNRFBNrUVRh3VlWY4WNNhWjCJ9XtUfwjAgNVa10n1hAlcFrQrECvdxlyQH5O3bPYGER9e0oKoRjAQlvRD50mv8q6BcXi0PPVQsai1Rc10uPjGmU3FmQ0l6N_T5QZxUbXvt8oBrPgC74FOC0gzaRZ9ZdXyrAHhWXqVGI-I8bQ6GgEU8XEyOAiJVPATKEk4mmAeQewEK_fts0IuXLFJmJvk61hX7WrRo8PzCh0q2GpidBFOTdBdvuvy963rBYbpbUSIMd",
+            ingredients: [
+                "1 lb chicken thighs, cut into pieces",
+                "2 onions, chopped",
+                "3 cloves garlic, minced",
+                "1 tbsp ginger, grated",
+                "2 tbsp curry powder",
+                "1 can coconut milk",
+                "1 cup chicken broth"
+            ],
+            instructions: [
+                "Sauté onions, garlic, and ginger until fragrant.",
+                "Add curry powder and cook for 1 minute.",
+                "Add chicken pieces and brown on all sides.",
+                "Pour in coconut milk and chicken broth. Simmer for 20-25 minutes until chicken is cooked through."
+            ]
+        },
+        'Ghee Dosa': {
+            image: "https://res.cloudinary.com/hz3gmuqw6/image/upload/c_fill,q_auto,w_750,f_auto/Appam-phpHhyuoS",
+            ingredients: [
+                "2 cups rice",
+                "1/2 cup urad dal",
+                "1/2 tsp fenugreek seeds",
+                "Salt to taste",
+                "Ghee for cooking"
+            ],
+            instructions: [
+                "Soak rice, urad dal, and fenugreek seeds separately for 4-6 hours.",
+                "Grind to a smooth batter and ferment overnight.",
+                "Heat a griddle and spread a thin layer of batter. Drizzle ghee around the edges.",
+                "Cook until golden brown and crisp."
+            ]
+        },
+        'Tandoori Roti': {
+            image: "https://i.ytimg.com/vi/gLQaPYFmYYQ/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLAciOVcdSXGTc0_pt4ECMF-JN24zw",
+            ingredients: [
+                "2 cups whole wheat flour",
+                "1/2 cup yogurt",
+                "1/2 tsp baking powder",
+                "1/2 tsp salt",
+                "Water as needed"
+            ],
+            instructions: [
+                "Mix flour, baking powder, and salt. Add yogurt and mix well.",
+                "Knead into a soft dough, adding water as needed. Let rest for 30 minutes.",
+                "Divide dough into balls and roll out into circles.",
+                "Cook on a hot griddle until puffed and golden brown on both sides."
+            ]
+        },
+        'Dark Chocolate Desserts': {
+            image: "https://www.allrecipes.com/thmb/EcU-T8lod8SZLjxq1c_G0rECVGs=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/8626685-dark-chocolate-sheet-cake-with-dark-chocolate-frosting-photo-by-kim-747c4b3de7d2429d851671f5b4ebd298.jpg",
+            ingredients: [
+                "1 cup dark chocolate chips",
+                "1/2 cup butter",
+                "1 cup sugar",
+                "2 eggs",
+                "1 tsp vanilla extract",
+                "1 cup flour",
+                "1/4 cup cocoa powder"
+            ],
+            instructions: [
+                "Melt chocolate and butter together.",
+                "In a separate bowl, beat sugar and eggs until fluffy. Add vanilla extract.",
+                "Combine melted chocolate mixture with egg mixture.",
+                "Sift in flour and cocoa powder, and fold until just combined.",
+                "Pour into a greased baking pan and bake at 350°F for 25-30 minutes."
+            ]
+        },
+        'Rasmalai': {
+            image: "https://www.chefkunalkapur.com/wp-content/uploads/2021/06/Rasmalai-3-1300x867.jpg?v=1625130326",
+            ingredients: [
+                "1 liter milk",
+                "1 cup sugar",
+                "1 tbsp lemon juice",
+                "1/4 cup chopped nuts",
+                "1/2 tsp cardamom powder"
+            ],
+            instructions: [
+                "Boil milk and add lemon juice to curdle it. Strain the curds and rinse with cold water.",
+                "Knead the curds into a smooth dough and shape into small balls.",
+                "Boil water with sugar to make a syrup and cook the balls in it until they expand.",
+                "Simmer milk with cardamom powder and add the cooked balls. Garnish with nuts."
+            ]
+        }
+    };
+
+    
+    // Modal functionality
+    const modal = document.getElementById('recipe-modal');
+    const modalContent = modal.querySelector('.bg-white');
+    const closeButton = document.getElementById('close-modal');
+
+    // Add click handlers to recipe cards
+    document.querySelectorAll('main > div').forEach(card => {
+        card.addEventListener('click', (e) => {
+            // prevent default anchor navigation
+            e.preventDefault();
+
+            // get the displayed recipe name exactly as in the recipes object
+            const recipeNameEl = card.querySelector('p');
+            if (!recipeNameEl) return;
+            const recipeName = recipeNameEl.textContent.trim();
+
+            const recipe = recipes[recipeName];
+            if (!recipe) {
+                console.warn('Recipe not found:', recipeName);
+                return;
+            }
+
+            // Populate modal
+            document.getElementById('modal-title').textContent = recipeName;
+            document.getElementById('modal-image').src = recipe.image || '';
+            document.getElementById('ingredients-list').innerHTML =
+                (recipe.ingredients || []).map(i => `<li>${i}</li>`).join('');
+            document.getElementById('instructions-list').innerHTML =
+                (recipe.instructions || []).map(s => `<li>${s}</li>`).join('');
+
+            // Show modal with animation
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            // small timeout to trigger transition
+            setTimeout(() => {
+                modalContent.classList.remove('opacity-0', 'translate-y-4');
+            }, 10);
+        });
+    });
+
+    // Close modal
+    closeButton.addEventListener('click', () => {
+        modalContent.classList.add('opacity-0', 'translate-y-4');
+        setTimeout(() => {
+            modal.classList.remove('flex');
+            modal.classList.add('hidden');
+        }, 300);
+    });
+
+    // Close modal when clicking outside
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeButton.click();
+    });
+</script>
+</body></html>
